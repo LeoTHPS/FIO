@@ -46,6 +46,16 @@ namespace FIO
 			return size.load();
 		}
 
+		inline auto GetFront() const
+		{
+			auto front = this->front.load(std::memory_order_relaxed);
+
+			if (auto node = front->Next.load(std::memory_order_relaxed))
+				return &node->Value;
+
+			return (T*)nullptr;
+		}
+
 		template<typename _T = T>
 		requires(std::is_move_assignable_v<_T>)
 		auto Pop()
