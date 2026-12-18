@@ -64,6 +64,8 @@ bool FIO::Console::Clear()
 
 void FIO::Console::SetEOL(std::string_view value)
 {
+	RecursiveSpinLockGuard guard(lock);
+
 	eol.assign(value);
 }
 
